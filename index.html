@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forget Me Not — calendar events that ring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Forget Me Not turns the calendar events you choose into real, full-screen iPhone alarms. Free, private, iOS 26+.">
+</head>
+<body>
+<style>
+  :root {
+    --paper: #FAFBFD;
+    --ink: #1D2233;
+    --muted: #5C6379;
+    --faint: #8A90A6;
+    --line: #E3E6F0;
+    --card: #FFFFFF;
+    --accent: #5E68D8;
+    --accent-ink: #FFFFFF;
+    --gold: #E3B24C;
+    --plaque: #F1F3FA;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0E1222;
+      --ink: #E9EBF5;
+      --muted: #A6ABC4;
+      --faint: #7A8098;
+      --line: #262C44;
+      --card: #171C33;
+      --accent: #98A0F5;
+      --accent-ink: #0E1222;
+      --gold: #E3B24C;
+      --plaque: #141930;
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #FAFBFD; --ink: #1D2233; --muted: #5C6379; --faint: #8A90A6;
+    --line: #E3E6F0; --card: #FFFFFF; --accent: #5E68D8; --accent-ink: #FFFFFF;
+    --gold: #E3B24C; --plaque: #F1F3FA;
+  }
+  :root[data-theme="dark"] {
+    --paper: #0E1222; --ink: #E9EBF5; --muted: #A6ABC4; --faint: #7A8098;
+    --line: #262C44; --card: #171C33; --accent: #98A0F5; --accent-ink: #0E1222;
+    --gold: #E3B24C; --plaque: #141930;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+
+  .wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ── Hero ─────────────────────────────────────── */
+  .hero { padding: 4.5rem 0 3.5rem; text-align: center; }
+  .brand {
+    font-size: .8rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 3rem;
+  }
+  .brand b { color: var(--accent); font-weight: 600; }
+
+  .alarm-card {
+    width: min(20rem, 100%);
+    margin: 0 auto 3rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 1.4rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+    box-shadow: 0 18px 50px -24px color-mix(in srgb, var(--accent) 45%, transparent);
+    animation: ring 2.4s ease-in-out infinite;
+    transform-origin: 50% 0%;
+  }
+  @keyframes ring {
+    0%, 72%, 100% { transform: rotate(0deg); }
+    76% { transform: rotate(1.1deg); }
+    80% { transform: rotate(-1.1deg); }
+    84% { transform: rotate(0.8deg); }
+    88% { transform: rotate(-0.6deg); }
+    92% { transform: rotate(0.3deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .alarm-card { animation: none; }
+  }
+  .alarm-bell {
+    width: 2.4rem; height: 2.4rem; margin: 0 auto .6rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--gold) 22%, transparent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 1.2rem;
+  }
+  .alarm-time {
+    font-variant-numeric: tabular-nums;
+    font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .alarm-title { color: var(--muted); font-size: 1rem; margin-top: .2rem; }
+  .alarm-actions { display: flex; gap: .6rem; margin-top: 1.2rem; }
+  .alarm-actions span {
+    flex: 1; padding: .55rem 0; border-radius: 999px;
+    font-size: .85rem; font-weight: 600; text-align: center;
+  }
+  .btn-snooze { background: var(--plaque); color: var(--muted); }
+  .btn-stop { background: var(--accent); color: var(--accent-ink); }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 2.9rem);
+    line-height: 1.15; font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    margin: 0 0 1rem;
+  }
+  .hero p.lede {
+    font-size: 1.15rem; color: var(--muted); max-width: 34rem;
+    margin: 0 auto; text-wrap: balance;
+  }
+  .hero .lede strong { color: var(--ink); font-weight: 600; }
+
+  .cta-row { display: flex; gap: .9rem; justify-content: center; margin-top: 2.2rem; flex-wrap: wrap; }
+  .cta {
+    display: inline-block; padding: .8rem 1.6rem; border-radius: 999px;
+    background: var(--accent); color: var(--accent-ink);
+    font-weight: 600; text-decoration: none; font-size: 1rem;
+  }
+  .cta:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cta-note { color: var(--faint); font-size: .85rem; align-self: center; }
+
+  /* ── Sections ─────────────────────────────────── */
+  section { padding: 3rem 0; border-top: 1px solid var(--line); }
+  .eyebrow {
+    font-size: .75rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 1rem;
+  }
+  h2 {
+    font-size: 1.7rem; font-weight: 600; letter-spacing: -0.01em;
+    line-height: 1.25; margin: 0 0 1rem; text-wrap: balance;
+  }
+  section p { color: var(--muted); max-width: 62ch; }
+  section p strong { color: var(--ink); }
+
+  .steps { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 1.8rem; }
+  .step { display: flex; gap: 1.1rem; align-items: flex-start; }
+  .step-n {
+    flex: none; width: 2rem; height: 2rem; border-radius: 50%;
+    background: var(--plaque); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .step h3 { margin: 0 0 .2rem; font-size: 1.05rem; font-weight: 600; }
+  .step p { margin: 0; font-size: .97rem; }
+
+  .quiet-list { display: flex; flex-direction: column; gap: 1.3rem; margin-top: 1.8rem; }
+  .quiet-list h3 { margin: 0 0 .15rem; font-size: 1.05rem; font-weight: 600; }
+  .quiet-list h3::before { content: "— "; color: var(--accent); }
+  .quiet-list p { margin: 0; font-size: .97rem; }
+
+  .plaque {
+    background: var(--plaque); border-radius: 1rem;
+    padding: 1.8rem 1.6rem; margin-top: 1.6rem;
+  }
+  .plaque .serif { font-size: 1.35rem; line-height: 1.4; margin: 0 0 .6rem; color: var(--ink); }
+  .plaque p { margin: 0; font-size: .95rem; }
+
+  footer { padding: 3.5rem 0 4.5rem; border-top: 1px solid var(--line); text-align: center; }
+  footer .serif { font-size: 1.5rem; margin: 0 0 1.4rem; text-wrap: balance; }
+  footer .fine { color: var(--faint); font-size: .82rem; margin-top: 2.4rem; }
+  footer a { color: var(--accent); }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand">forget <b>me</b> not</div>
+
+    <div class="alarm-card" role="img" aria-label="A full-screen iPhone alarm ringing for the calendar event Dentist at 2:55 PM">
+      <div class="alarm-bell">◷</div>
+      <div class="alarm-time">2:55</div>
+      <div class="alarm-title">Dentist · 3:00 PM</div>
+      <div class="alarm-actions">
+        <span class="btn-snooze">Snooze</span>
+        <span class="btn-stop">Stop</span>
+      </div>
+    </div>
+
+    <h1 class="serif">It was in your calendar.<br>You still missed it.</h1>
+    <p class="lede">Notifications are designed to be ignorable. Some events shouldn't be. Forget Me Not turns the calendar events you choose into <strong>real, full-screen alarms</strong> that ring until you stop them.</p>
+
+    <div class="cta-row">
+      <a class="cta" href="support.html#beta">Join the beta</a>
+      <span class="cta-note">Free · iPhone · iOS 26+</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="eyebrow">How it works</div>
+    <h2>Your calendar stays the boss. It just learns to ring.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h3>See your week</h3>
+          <p>Forget Me Not reads your upcoming Apple Calendar events and lists them by day. Nothing is copied anywhere; nothing is edited, ever.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h3>Flip a switch on what matters</h3>
+          <p>The flight. The board call. The school pickup. Choose a lead time — at the event, or 5, 10, 15 minutes before.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <h3>Your phone rings. Properly.</h3>
+          <p>A full-screen system alarm — not a banner — even if the app is closed. Stop it, or snooze it for the minutes you choose.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Made to be trusted</div>
+    <h2>Loud where it counts. Quiet everywhere else.</h2>
+    <div class="quiet-list">
+      <div>
+        <h3>Silent hours</h3>
+        <p>Alarms that would fire overnight are held back, so tomorrow's 8&nbsp;AM standup never rings at 5&nbsp;AM. Any single event can be allowed through.</p>
+      </div>
+      <div>
+        <h3>Per-calendar rules</h3>
+        <p>Work rings. Birthdays don't. Set defaults for each calendar and override any individual event.</p>
+      </div>
+      <div>
+        <h3>Your defaults, your call</h3>
+        <p>New events can start with alarms on or off — you decide once, in onboarding, and change it anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Private by design</div>
+    <h2>Your calendar never leaves your phone.</h2>
+    <div class="plaque">
+      <p class="serif">No account. No backend. No analytics. No tracking.</p>
+      <p>The App Store privacy label reads, in full: <strong>“Data Not Collected.”</strong> Forget Me Not asks for calendar access to show your events and alarm permission to ring — and that is the entire arrangement.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="serif">The 3:07&nbsp;PM panic ends here.</p>
+    <a class="cta" href="support.html#beta">Join the beta</a>
+    <p class="fine">Free for iPhone, iOS 26 or later · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></p>
+  </footer>
+
+</div>
+
+</body>
+</html>

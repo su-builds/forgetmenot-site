@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Support — Forget Me Not</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Help and contact for Forget Me Not, the app that turns calendar events into iPhone alarms.">
+<style>
+  :root { --paper:#FAFBFD; --ink:#1D2233; --muted:#5C6379; --faint:#8A90A6; --line:#E3E6F0; --accent:#5E68D8; --plaque:#F1F3FA; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#0E1222; --ink:#E9EBF5; --muted:#A6ABC4; --faint:#7A8098; --line:#262C44; --accent:#98A0F5; --plaque:#141930; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:40rem; margin:0 auto; padding:3.5rem 1.5rem 4rem; }
+  .brand { font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); text-decoration:none; }
+  .brand b { color:var(--accent); font-weight:600; }
+  h1 { font-size:2.2rem; line-height:1.15; letter-spacing:-.015em; margin:2.5rem 0 1rem; }
+  .contact { background:var(--plaque); border:1px solid var(--line); border-radius:1rem; padding:1.1rem 1.25rem; font-size:1.05rem; }
+  h2 { font-size:1.15rem; margin:2.5rem 0 .5rem; }
+  h3 { font-size:1rem; margin:1.5rem 0 .25rem; color:var(--ink); }
+  p, li { color:var(--muted); }
+  strong { color:var(--ink); }
+  a { color:var(--accent); }
+  footer { margin-top:3rem; padding-top:1.25rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--faint); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="brand" href="./">Forget <b>Me</b> Not</a>
+
+  <h1>Support</h1>
+  <p class="contact">Something not working, or have an idea? Email <a href="mailto:su@myinneroasis.com">su@myinneroasis.com</a> and you'll get a reply from the person who builds the app.</p>
+
+  <h2 id="beta">Join the beta</h2>
+  <p>Forget Me Not is in beta on Apple's TestFlight. To try it, install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> on an iPhone running iOS 26 or later, then open the invite link you were sent. No invite yet? Email <a href="mailto:su@myinneroasis.com?subject=Forget%20Me%20Not%20beta">su@myinneroasis.com</a> and ask for one.</p>
+  <p>While testing, you can send feedback straight from the app: take a screenshot and tap <strong>Share Beta Feedback</strong>, or open TestFlight and tap <strong>Send Beta Feedback</strong>.</p>
+
+  <h2>Common questions</h2>
+
+  <h3>An alarm didn't ring.</h3>
+  <p>Check four things. Alarm permission must be on: Settings › Forget Me Not. The event's alarm toggle must be on in the Upcoming list. The event's calendar must allow alarms, under the app's Settings › Calendars. And if you set up silent hours, alarms inside that window are held back on purpose unless that calendar is allowed to ring during them.</p>
+
+  <h3>My events aren't showing up.</h3>
+  <p>Make sure calendar access is set to <strong>Full Access</strong> in Settings › Forget Me Not › Calendars. The app sees the same events as Apple's Calendar app, so if an event is missing there too, the account it lives on (Google, Outlook, and so on) needs to be added under Settings › Apps › Calendar › Calendar Accounts.</p>
+
+  <h3>Will the app change my calendar?</h3>
+  <p>No. It reads your events so you can choose which ones ring, and never creates, edits, or deletes them.</p>
+
+  <h3>How do I delete my data?</h3>
+  <p>Delete the app. Everything it stores lives only on your iPhone, so removing the app removes it all. Nothing is kept anywhere else. See the <a href="privacy.html">privacy policy</a>.</p>
+
+  <footer><a href="./">Home</a> · <a href="privacy.html">Privacy Policy</a></footer>
+</main>
+</body>
+</html>
