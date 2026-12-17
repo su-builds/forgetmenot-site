@@ -33,23 +33,48 @@
   <h1>Support</h1>
   <p class="contact">Something not working, or have an idea? Email <a href="mailto:su@myinneroasis.com">su@myinneroasis.com</a> and you'll get a reply from the person who builds the app.</p>
 
-  <h2 id="beta">Join the beta</h2>
-  <p>Forget Me Not is in beta on Apple's TestFlight. To try it, install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> on an iPhone running iOS 26 or later, then open the invite link you were sent. No invite yet? Email <a href="mailto:su@myinneroasis.com?subject=Forget%20Me%20Not%20beta">su@myinneroasis.com</a> and ask for one.</p>
-  <p>While testing, you can send feedback straight from the app: take a screenshot and tap <strong>Share Beta Feedback</strong>, or open TestFlight and tap <strong>Send Beta Feedback</strong>.</p>
-
   <h2>Common questions</h2>
 
   <h3>An alarm didn't ring.</h3>
-  <p>Check four things. Alarm permission must be on: Settings › Forget Me Not. The event's alarm toggle must be on in the Upcoming list. The event's calendar must allow alarms, under the app's Settings › Calendars. And if you set up silent hours, alarms inside that window are held back on purpose unless that calendar is allowed to ring during them.</p>
+  <p>Find the event in the Upcoming list. If its alarm is on, the line under it says when it will ring, or why it won't. The usual reasons:</p>
+  <ul>
+    <li><strong>Alarms are turned off for the app.</strong> Turn them on in your iPhone's Settings › Apps › Forget Me Not.</li>
+    <li><strong>It fell in your silent hours.</strong> See the next question.</li>
+    <li><strong>Its calendar is turned off.</strong> Check the app's Settings › Per-Calendar Settings.</li>
+    <li><strong>The free trial has ended.</strong> Alarms that were already set still ring, but new ones need the full version.</li>
+    <li><strong>The event starts exactly at midnight.</strong> The app doesn't set alarms for these. Starting the event at 12:01 AM gets around it.</li>
+  </ul>
+  <p>If none of these fit, open the app's Settings, tap <strong>Send Diagnostics</strong>, and email us the report. It never includes event titles.</p>
+
+  <h3>How do silent hours work?</h3>
+  <p>If an alarm would ring during your silent hours, it waits until they end, as long as the event hasn't started by then. Otherwise it stays muted. To let an alarm ring anyway, tap the event and turn on <strong>Allow During Silent Hours</strong>. You can also allow a whole calendar in Per-Calendar Settings.</p>
+  <p>Turn on <strong>Alarm Warnings</strong> in the app's Settings to get a notification beforehand if an alarm will be muted, or if one will ring at night.</p>
+
+  <h3>I added or moved an event. Will its alarm update?</h3>
+  <p>Yes, when you open the app. It also checks your calendar in the background, but iOS decides when, so it can take hours. After a last-minute change, open the app to be sure. Keep <strong>Background App Refresh</strong> on in your iPhone's Settings › Apps › Forget Me Not.</p>
+  <p>New events start with their alarm off. To have them start with it on, turn on <strong>New Events Default</strong> in the app's Settings.</p>
+
+  <h3>Can an event ring twice?</h3>
+  <p>Yes. Choose a <strong>Second Alarm</strong> in the app's Settings to use it for every event, or tap one event to set it just there.</p>
 
   <h3>My events aren't showing up.</h3>
-  <p>Make sure calendar access is set to <strong>Full Access</strong> in Settings › Forget Me Not › Calendars. The app sees the same events as Apple's Calendar app, so if an event is missing there too, the account it lives on (Google, Outlook, and so on) needs to be added under Settings › Apps › Calendar › Calendar Accounts.</p>
+  <p>Make sure calendar access is set to <strong>Full Access</strong> in your iPhone's Settings › Apps › Forget Me Not › Calendars. The app sees the same events as Apple's Calendar app, so if an event is missing there too, the account it lives on (Google, Outlook, and so on) needs to be added under Settings › Apps › Calendar › Calendar Accounts.</p>
+
+  <h3>How do the free trial and full version work?</h3>
+  <p>The trial lasts 7 days and includes everything. After that, a single one-time purchase unlocks the app. It isn't a subscription, and nothing is charged automatically when the trial ends.</p>
+
+  <h3>I bought the full version, but the app doesn't show it.</h3>
+  <p>In the app's Settings, tap <strong>Restore Purchases</strong>, using the same Apple Account you bought it with. Apple handles refunds, at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
 
   <h3>Will the app change my calendar?</h3>
   <p>No. It reads your events so you can choose which ones ring, and never creates, edits, or deletes them.</p>
 
   <h3>How do I delete my data?</h3>
-  <p>Delete the app. Everything it stores lives only on your iPhone, so removing the app removes it all. Nothing is kept anywhere else. See the <a href="privacy.html">privacy policy</a>.</p>
+  <p>Delete the app. That removes everything it stored on your iPhone. Older iPhone backups may still hold a copy until they're replaced. If you've emailed us a report, ask and we'll delete it. See the <a href="privacy.html">privacy policy</a>.</p>
+
+  <h2 id="beta">Testing a beta version</h2>
+  <p>Beta versions come through Apple's <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> app and need an iPhone running iOS 26 or later. If you have an invite link, install TestFlight first, then open the link. If you'd like an invite, email <a href="mailto:su@myinneroasis.com?subject=Forget%20Me%20Not%20beta">su@myinneroasis.com</a>.</p>
+  <p>To send feedback while testing, take a screenshot and tap <strong>Share Beta Feedback</strong>, or open TestFlight and tap <strong>Send Beta Feedback</strong>.</p>
 
   <footer><a href="./">Home</a> · <a href="privacy.html">Privacy Policy</a></footer>
 </main>
